@@ -1,0 +1,89 @@
+<idea-plugin>
+    <id>com.hindsight.plugin</id>
+    <name>Hindsight</name>
+    <vendor email="m.farukh@uni.minerva.edu" url="https://github.com/Shazil10/hindsight">Hindsight</vendor>
+    <description><![CDATA[
+      <b>Attempt memory for AI coding agents.</b><br>
+      Git records what got merged. Hindsight records what got reverted.
+      <br><br>
+      Local-first by default, team-synced via your own Supabase project. Works with
+      MCP-aware agents (Codex, Claude) via a bundled MCP server — and in any
+      IntelliJ Platform IDE (WebStorm, PyCharm, IDEA Community & Ultimate, GoLand,
+      RustRover, CLion, PhpStorm, RubyMine).
+    ]]></description>
+
+    <change-notes><![CDATA[
+      <ul>
+        <li><b>0.1.0</b> — Initial scaffold. DB bootstrap, settings with PasswordSafe-backed
+            API keys, project identity derivation, repository layer. Event capture lands next.</li>
+      </ul>
+    ]]></change-notes>
+
+    <!-- Universal IntelliJ Platform plugin. Loads in any IDE that implements
+         com.intellij.modules.platform (which is all of them). -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.hindsight.HindsightAppService"/>
+        <applicationService serviceImplementation="com.hindsight.config.HindsightSettings"/>
+        <projectService serviceImplementation="com.hindsight.HindsightProjectService"/>
+
+        <postStartupActivity implementation="com.hindsight.HindsightProjectActivity"/>
+
+        <applicationConfigurable
+            id="com.hindsight.settings"
+            displayName="Hindsight"
+            parentId="tools"
+            instance="com.hindsight.config.HindsightConfigurable"/>
+
+        <notificationGroup id="Hindsight.Warnings"
+                           displayType="BALLOON"
+                           isLogByDefault="false"/>
+        <notificationGroup id="Hindsight.Info"
+                           displayType="NONE"
+                           isLogByDefault="false"/>
+
+        <toolWindow id="Hindsight"
+                    anchor="right"
+                    factoryClass="com.hindsight.ui.HindsightToolWindowFactory"
+                    icon="AllIcons.Actions.ListChanges"/>
+    </extensions>
+
+    <actions>
+        <group id="com.hindsight.MainGroup" text="Hindsight" popup="true" icon="AllIcons.Actions.ListFiles">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <action id="com.hindsight.StartTask"
+                    class="com.hindsight.actions.StartTaskAction"
+                    text="Start Task"
+                    description="Begin a new Hindsight task and close any currently ongoing one."/>
+            <action id="com.hindsight.CloseTaskSuccess"
+                    class="com.hindsight.actions.CloseTaskSuccessAction"
+                    text="Close Task as Successful"
+                    description="Close the ongoing Hindsight task as success."/>
+            <action id="com.hindsight.CloseTaskAbandoned"
+                    class="com.hindsight.actions.CloseTaskAbandonedAction"
+                    text="Close Task as Abandoned"
+                    description="Close the ongoing Hindsight task as abandoned."/>
+            <separator/>
+            <action id="com.hindsight.CheckpointNow"
+                    class="com.hindsight.actions.CheckpointNowAction"
+                    text="Checkpoint Now"
+                    description="Snapshot current file hashes as a Hindsight checkpoint event."/>
+            <action id="com.hindsight.RevertToCheckpoint"
+                    class="com.hindsight.actions.RevertToLastCheckpointAction"
+                    text="Revert to Last Checkpoint"
+                    description="Record a revert event for the open attempt. Use IDE Local History to actually restore files."/>
+            <separator/>
+            <action id="com.hindsight.MarkLastEditAsAgent"
+                    class="com.hindsight.actions.MarkLastEditAsAgentAction"
+                    text="Mark Last Edit as Agent"
+                    description="Re-label the most recent edit event's actor as agent."/>
+            <action id="com.hindsight.MarkLastEditAsHuman"
+                    class="com.hindsight.actions.MarkLastEditAsHumanAction"
+                    text="Mark Last Edit as Human"
+                    description="Re-label the most recent edit event's actor as human."/>
+        </group>
+    </actions>
+</idea-plugin>

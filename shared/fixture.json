@@ -1,0 +1,64 @@
+{
+  "project": {
+    "id": "2f6f5c50-1a88-5f9d-9e27-0e6c6e6b4c1a",
+    "name": "user-search-service",
+    "repo_url": "github.com/hindsight-demo/user-search-service"
+  },
+  "tasks": [
+    {
+      "id": "018f2a3c-7a10-7b00-9c00-000000000001",
+      "project_id": "2f6f5c50-1a88-5f9d-9e27-0e6c6e6b4c1a",
+      "title": "Fix unicode apostrophe bug in user search",
+      "source": "codex",
+      "branch": "bugfix/apostrophe",
+      "status": "ongoing",
+      "created_at": "2026-04-18T14:25:00.000Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "018f2a3c-7a10-7b00-9c00-000000000010",
+      "project_id": "2f6f5c50-1a88-5f9d-9e27-0e6c6e6b4c1a",
+      "task_id": "018f2a3c-7a10-7b00-9c00-000000000001",
+      "parent_attempt_id": null,
+      "actor_type": "agent",
+      "actor_name": "codex",
+      "started_at": "2026-04-18T14:25:05.000Z",
+      "ended_at": "2026-04-18T14:27:30.000Z",
+      "status": "reverted",
+      "summary": "Escaped apostrophes in UserRepository.search(); unicode and emoji tests failed; reverted.",
+      "file_count": 1,
+      "lines_added": 12,
+      "lines_removed": 3,
+      "synced_by": "alice@demo"
+    }
+  ],
+  "file_touches": [
+    {
+      "id": "018f2a3c-7a10-7b00-9c00-000000000100",
+      "attempt_id": "018f2a3c-7a10-7b00-9c00-000000000010",
+      "path": "src/repository.py",
+      "symbol": "UserRepository.search",
+      "change_kind": "edit",
+      "added_lines": 12,
+      "removed_lines": 3
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "018f2a3c-7a10-7b00-9c00-000000001000",
+      "attempt_id": "018f2a3c-7a10-7b00-9c00-000000000010",
+      "outcome_type": "tests_failed",
+      "severity": "high",
+      "error_sig": "7a3f2e81b9c4d5a6",
+      "created_at": "2026-04-18T14:27:28.000Z",
+      "details_json": {
+        "failing_tests": [
+          "test_search_unicode_name",
+          "test_search_emoji_in_name"
+        ]
+      }
+    }
+  ]
+}
+
