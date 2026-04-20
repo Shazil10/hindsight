@@ -6,6 +6,12 @@
 
 ---
 
+## Live dashboard
+
+[hindsight-frontend-sigma.vercel.app](https://hindsight-frontend-sigma.vercel.app/) — live attempt feed, failure stats, attempt graph, and search by error signature.
+
+---
+
 ## What this is
 
 A JetBrains plugin + MCP server pair that remembers every coding attempt — agent or human — and warns the next attempt when it's about to repeat a prior failure. Works in any IntelliJ Platform IDE (WebStorm, PyCharm, IDEA Community/Ultimate, GoLand, RustRover, CLion, PhpStorm).
